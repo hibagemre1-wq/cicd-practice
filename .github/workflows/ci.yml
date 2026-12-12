@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t cicd-site:test .
+
+      - name: Run container
+        run: docker run -d --name cicd-test -p 8080:80 cicd-site:test
+
+      - name: Smoke test
+        run: |
+          sleep 3
+          curl -s http://localhost:8080 | grep "Hiba's CI/CD Practice"
+          echo "Smoke test passed"
