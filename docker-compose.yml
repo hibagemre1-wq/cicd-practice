@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    image: cicd-site:latest
+    container_name: cicd-site
+    restart: always
+    ports:
+      - "127.0.0.1:3002:80"
+    mem_limit: 64m
