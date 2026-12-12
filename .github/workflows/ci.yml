@@ -22,5 +22,5 @@ jobs:
       - name: Smoke test
         run: |
           sleep 3
-          curl -s http://localhost:8080 | grep "Hiba's CI/CD Practice"
+          curl -s http://localhost:8080 | grep "<title>Hiba's CI/CD Practice</title>"
           echo "Smoke test passed"
