@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hiba's CI/CD Practice</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="card">
+      <p class="tag">DevOps Lab</p>
+      <h1>Hello from my CI/CD pipeline 🚀</h1>
+      <p class="lead">
+        Har baar jab main GitHub par code push karti hun, GitHub Actions isko test karta hai
+        aur khud mere Oracle Cloud server par deploy kar deta hai.
+      </p>
+
+      <section class="version">
+        <div>
+          <span class="label">Version (commit)</span>
+          <span class="value" id="sha">__GIT_SHA__</span>
+        </div>
+        <div>
+          <span class="label">Deployed at</span>
+          <span class="value">__BUILD_TIME__</span>
+        </div>
+      </section>
+
+      <h2>Pipeline</h2>
+      <ol class="steps">
+        <li>Push to GitHub</li>
+        <li>CI: HTML check, Docker build, smoke test</li>
+        <li>CD: SSH to server, build, health check</li>
+        <li>Live with HTTPS</li>
+      </ol>
+
+      <h2>Changelog</h2>
+      <ul class="log">
+        <li>v1: First deploy</li>
+      </ul>
+    </main>
+  </body>
+</html>
