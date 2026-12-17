@@ -10,3 +10,5 @@ services:
     ports:
       - "127.0.0.1:3002:80"
     mem_limit: 64m
+    volumes:
+      /home/ubuntu/cicd-flags:/usr/share/nginx/html/config:ro
