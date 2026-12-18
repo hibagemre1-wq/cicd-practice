@@ -1,0 +1,18 @@
+name: Debug SSH
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check connection
+        env:
+          H: ${{ secrets.VPS_HOST }}
+        run: |
+          echo "Secret ki lambai: ${#H}  (14 honi chahiye)"
+          echo "--- Test 1: IP seedha ---"
+          nc -vz -w 10 16.179.179.128 22 && echo "PORT 22 KHULA HAI" || echo "PORT 22 BAND HAI"
+          echo "--- Test 2: secret wala host ---"
+          nc -vz -w 10 "$H" 22 && echo "SECRET WALA HOST THEEK" || echo "SECRET WALA HOST GHALAT"
